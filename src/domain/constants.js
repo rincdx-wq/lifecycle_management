@@ -1,0 +1,9 @@
+export const itemCategories = ['food','cosmetic','household','consumable','maintenance','medical','pet','emergency','other'];
+export const itemStatuses = ['active','completed','disposed','archived'];
+export const eventTypes = ['registered','purchased','made','opened','started','installed','replaced','frozen','thawed','completed','disposed','note'];
+export const eventSources = ['manual','ocr_candidate','template','migrated'];
+export const milestoneTypes = ['best_before','use_by','homemade_estimate','opened_after','replacement','inspection','restock','warranty_check','custom'];
+export const durationUnits = ['day','week','month','year'];
+export const datePrecisions = ['day','month','year','unknown'];
+export const milestoneStatuses = ['active','completed','postponed','disabled','superseded'];
+export const photoTypes = ['what','label','condition','location','other'];
