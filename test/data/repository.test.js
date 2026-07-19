@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createInMemoryDatabase, ItemRepository, TemplateRepository } from '../../src/index.js';
+
+test('creates items with multiple independent milestones', () => { const db=createInMemoryDatabase(); const repo=new ItemRepository(db); const item=repo.createItem({category:'emergency', name:null}); repo.addMilestone({itemId:item.id,milestoneType:'best_before',label:'印字期限',targetDate:'2027-07-01',datePrecision:'month'}); repo.addMilestone({itemId:item.id,milestoneType:'inspection',label:'定期点検',baseDate:'2026-07-18',durationValue:6,durationUnit:'month',datePrecision:'day',isEstimated:true}); assert.equal(repo.listMilestones(item.id).length,2); });
+test('disables active milestones when an item is disposed', () => { const db=createInMemoryDatabase(); const repo=new ItemRepository(db); const item=repo.createItem({category:'maintenance', name:'filter'}); repo.addMilestone({itemId:item.id,milestoneType:'replacement',label:'次回交換',status:'active'}); repo.disposeItem(item.id); assert.equal(repo.listMilestones(item.id)[0].status,'disabled'); });
+test('seeds system templates idempotently', () => { const db=createInMemoryDatabase(); const templates=new TemplateRepository(db); templates.seedSystemTemplates(); templates.seedSystemTemplates(); assert.equal(templates.listSystemTemplates().length,6); });
+test('seed safety messages avoid forbidden assertions', () => { const db=createInMemoryDatabase(); const templates=new TemplateRepository(db); templates.seedSystemTemplates(); const text=templates.listSystemTemplates().map(t=>t.safetyMessage).join('\n'); assert.doesNotMatch(text,/食べられる|安全|使用できる|服用してよい|肌に安全|劣化していない|故障する|交換必須/); });
